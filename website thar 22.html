@@ -1,0 +1,533 @@
+@ -0,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a1122">
+    <meta name="description"
+        content="Kristian Thalai Pawl, Sihphir Venghlun Branch, Presbyterian Church of India, Mizoram Synod.">
+    <title>KTP — Sihphir Venghlun Branch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            font-family: Inter, system-ui, sans-serif;
+            color: #172033;
+            background: #f4f7fb;
+            --navy: #0a1122;
+            --blue: #2563eb;
+            --gold: #fbbf24;
+            --muted: #64748b;
+            --card: #fff;
+            --line: #e2e8f0
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.65
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: #e2e8f0;
+            padding: .6rem max(1.25rem, calc((100% - 1100px)/2));
+            display: flex;
+            justify-content: space-between;
+            font-size: .8rem
+        }
+
+        .header,
+        .wrap {
+            max-width: 1100px;
+            margin: auto
+        }
+
+        .header {
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem
+        }
+
+        .mark {
+            background: linear-gradient(135deg, #111c35, var(--blue));
+            color: white;
+            border-radius: 12px;
+            padding: .65rem;
+            font-weight: 800;
+            font-size: 1.25rem
+        }
+
+        .brand h1 {
+            font: 700 1.5rem 'Cormorant Garamond', serif;
+            margin: 0
+        }
+
+        .brand p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        .theme {
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: var(--card);
+            padding: .5rem .85rem;
+            color: inherit
+        }
+
+        .nav-shell {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            border-block: 1px solid var(--line);
+            z-index: 5
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .links {
+            display: flex;
+            gap: .2rem
+        }
+
+        .links a {
+            padding: .9rem .8rem;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--muted)
+        }
+
+        .links a:hover {
+            color: var(--blue)
+        }
+
+        .menu {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 1.4rem;
+            color: inherit
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #0a1122, #1d3b7a);
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase
+        }
+
+        .hero h2 {
+            max-width: 850px;
+            margin: 1rem auto;
+            font: 700 clamp(2rem, 5vw, 3.5rem)/1.15 'Cormorant Garamond', serif
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto 1.5rem
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: .7rem 1.25rem;
+            border-radius: 99px;
+            font-size: .8rem;
+            font-weight: 700;
+            margin: .3rem
+        }
+
+        .button.alt {
+            background: transparent;
+            border: 1px solid #ffffff70
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--card);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.2rem;
+            border-right: 1px solid var(--line)
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--blue);
+            font: 700 2rem 'Cormorant Garamond', serif
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .75rem;
+            text-transform: uppercase
+        }
+
+        .ticker {
+            background: var(--navy);
+            color: white;
+            padding: .7rem 1rem;
+            text-align: center;
+            font-size: .85rem
+        }
+
+        .ticker strong {
+            color: var(--gold)
+        }
+
+        .wrap {
+            padding: 2rem 1.2rem
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1rem 0 2rem;
+            box-shadow: 0 5px 18px #0f172a0b
+        }
+
+        .section h2,
+        .section h3 {
+            font-family: 'Cormorant Garamond', serif
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin: .2rem 0
+        }
+
+        .sub {
+            text-align: center;
+            color: var(--blue);
+            text-transform: uppercase;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em
+        }
+
+        .story {
+            background: #f8fafc;
+            border-left: 4px solid var(--gold);
+            padding: 1.2rem;
+            color: #475569;
+            border-radius: 0 10px 10px 0
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem
+        }
+
+        .tile {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.2rem
+        }
+
+        .tile h3 {
+            color: var(--blue);
+            margin-top: 0
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 1.5rem
+        }
+
+        .news,
+        .widget {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1.3rem;
+            margin-bottom: 1rem
+        }
+
+        .news h3,
+        .widget h3 {
+            font: 700 1.4rem 'Cormorant Garamond', serif;
+            margin: .3rem 0
+        }
+
+        .date {
+            font-size: .75rem;
+            color: var(--blue);
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        .widget p,
+        .news p {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .schedule {
+            border-left: 3px solid var(--blue);
+            padding-left: .8rem;
+            margin: 1rem 0
+        }
+
+        .schedule strong {
+            display: block
+        }
+
+        .schedule small {
+            color: var(--muted)
+        }
+
+        footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            padding: 2.5rem 1.2rem;
+            text-align: center
+        }
+
+        footer strong {
+            color: white
+        }
+
+        body.dark {
+            background: #0a1122;
+            color: #f1f5f9;
+            --card: #111c35;
+            --line: #ffffff1a;
+            --muted: #aab7ca
+        }
+
+        body.dark .story {
+            background: #0a1122;
+            color: #cbd5e1
+        }
+
+        @media(max-width:760px) {
+            .topbar {
+                justify-content: center
+            }
+
+            .header {
+                align-items: flex-start
+            }
+
+            .header .theme {
+                font-size: .75rem
+            }
+
+            .menu {
+                display: block
+            }
+
+            .nav {
+                position: relative;
+                min-height: 48px
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--card);
+                flex-direction: column;
+                border-bottom: 1px solid var(--line);
+                padding: .5rem 1rem
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .links a {
+                padding: .65rem
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .stat:nth-child(2) {
+                border-right: 0
+            }
+
+            .columns,
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .section {
+                padding: 1.2rem
+            }
+
+            .hero {
+                padding: 3.5rem 1rem
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar"><span>Presbyterian Church of India · Mizoram Synod</span><span id="clock">Aizawl Time</span>
+    </div>
+    <header class="header">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">KTP</div>
+            <div>
+                <h1>Sihphir Venghlun Branch</h1>
+                <p>Kristian Thalai Pawl</p>
+            </div>
+        </div><button class="theme" id="theme" type="button" aria-label="Toggle dark mode">🌙 Dark mode</button>
+    </header>
+    <div class="nav-shell">
+        <nav class="nav" aria-label="Main navigation">
+            <div class="links" id="links"><a href="#home">Home</a><a href="#about">Chanchin</a><a
+                    href="#services">Inkhawm Hunbi</a><a href="#groups">Groups</a><a href="#contact">Biakpawhna</a>
+            </div><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        </nav>
+    </div>
+    <main id="home">
+        <section class="hero"><span class="eyebrow">Sihphir Venghlun Branch Website</span>
+            <h2>“Thil ṭha ti atân Krista Isuaah chuan siama awmin, ama kutchhuak kan ni.”</h2>
+            <p>Ephesi 2:10 · KTP-a kan document neihte dahthat nan leh rawngbawlna zau zawk atân.</p><a class="button"
+                href="#about">Branch Chanchin</a><a class="button alt" href="#services">Inkhawm Hunbi</a>
+        </section>
+        <section class="stats" aria-label="Membership statistics">
+            <div class="stat"><strong>313</strong><span>Member</span></div>
+            <div class="stat"><strong>194</strong><span>Mipa</span></div>
+            <div class="stat"><strong>111</strong><span>Hmeichhia</span></div>
+            <div class="stat"><strong>0</strong><span>Fresher</span></div>
+        </section>
+        <div class="ticker"><strong>HRIATTIRNA THAR · </strong>Branch KTP din tan ni chu Dt. 4.6.2012 a ni.</div>
+        <div class="wrap">
+            <section class="section" id="about">
+                <div class="sub">Branch History</div>
+                <h2>Sihphir Venghlun Branch KTP Chanchin</h2>
+                <p class="story">Sihphir Vengthar Branch KTP atangin Sihphir Venghlun Branch hi a inbawl hrang a,
+                    kohhran indan a nihin Branch thar hi a piang zui ve ta a ni. Dt. 3.6.2012 chawhmaah Branch Church
+                    chu Bial Chairman Upa Lalduhawma’n a hawng a. Branch KTP din tan ni atan Dt. 4.6.2012 hi pawm a ni.
+                </p>
+                <div class="columns">
+                    <article class="tile">
+                        <h3>Office Bearers Hmasa Ber (2012)</h3>
+                        <p>Leader — Pu H.Z
+                            Lalbiaksanga<br>Asst. Leader — Pu P.C. Lalnunngila<br>Secretary — Pu David H. Lawmkima<br>Asst. Secretary — Pu Lalduhawma<br>Treasurer — Pu V. Zonunsanga<br>Finance Secretary — Pu H.V. Lalfakmawia
+                        </p>
+                    </article>
+                    <article class="tile">
+                        <h3>Branch Inbuatsaihna</h3>
+                        <p>Branch Committee hmasa ber chuan rawngbawlna leh thalaite hruaina atan thawkho a. Sihphir
+                            Vengthar Branch KTP chuan Branch dinthar lawmpuina leh tanpuina Rs 2,000 a pe.</p>
+                    </article>
+                </div>
+            </section>
+            <div class="layout">
+                <section id="news">
+                    <h2>Chanchin Kim Chang</h2>
+                    <article class="news">
+                        <div class="date">Branch News</div>
+                        <h3>KTP Branch Meet &amp; Lawmthu Sawina Inkhawm</h3>
+                        <p>Kumin chhunga Branch hmalakna hrang hrang thlirletna leh hruaitu thar inhlanna inkhawm chu
+                            tluang taka neih a ni.</p>
+                    </article>
+                    <article class="news">
+                        <div class="date">Group News</div>
+                        <h3>Group hnatlang leh rawngbawlna</h3>
+                        <p>Biak In kawtthler thenfai leh pangpar phunna hnatlang tluang takin neih a ni.</p>
+                    </article>
+                </section>
+                <aside>
+                    <section class="widget" id="groups">
+                        <h3>Group Member Dinhmun</h3>
+                        <p>Ezekiela, Isaia leh Jeremia Groups</p>
+                        <p><strong>Ezekiela Group</strong> · 104 members</p>
+                        <p><strong>Isaia Group</strong> · 104 members</p>
+                        <p><strong>Jeremia Group</strong> · 105 members</p>
+                    </section>
+                    <section class="widget" id="services">
+                        <h3>Inkhawm Hunbi</h3>
+                        <div class="schedule"><strong>Thawhtan Zan</strong>KTP Tawngtaina
+                            Inkhawm<small>7:00 PM · Biak In Hall</small></div>
+                        <div class="schedule"><strong>Inrinni Zan</strong>KTP General
+                            Inkhawm<small>7:00 PM · Biak Inpui</small></div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <footer id="contact">
+        <strong>KTP Sihphir Venghlun Branch</strong><br>Presbyterian Church of India, Mizoram Synod<br>Sihphir Venghlun, Aizawl · Mizoram 796036<br><small>“Rawngbawl turin chhandamin” · © 2026</small>
+    </footer>
+    <script>
+        const clock=document.getElementById('clock');function updateClock(){clock.textContent='Aizawl Time: '+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());}updateClock();setInterval(updateClock,1000);
+		const themeButton=document.getElementById('theme');if(localStorage.getItem('ktp_theme')==='dark'){document.body.classList.add('dark');themeButton.textContent='☀️ Light mode';}themeButton.addEventListener('click',()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');localStorage.setItem('ktp_theme',dark?'dark':'light');themeButton.textContent=dark?'☀️ Light mode':'🌙 Dark mode';});
+		const menuButton=document.getElementById('menu'),links=document.getElementById('links');menuButton.addEventListener('click',()=>{const open=links.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'✕':'☰';});links.addEventListener('click',event=>{if(event.target.closest('a')){links.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}});
+    </script>
+</body>
+
+</html>
